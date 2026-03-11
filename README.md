@@ -29,11 +29,15 @@ Part D: Add an “About” page
 
     Prompt: Add an “About” page to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
 
-    File Name: about.html, AboutController.java
+    File Name: about.html
+    Change: Created the HTML structure for the About page, including a description of Tofu's Cat Condo Boutique and a "Back to Inventory" button.
+    
+    File Name: AboutController.java
+    Change: Created a new Controller class with a @GetMapping for "/about" to render the about.html template.
 
-    Line Number: [Line #s]
-
-    Change: [Description of new HTML file and the Controller mapping used for navigation]
+    File Name: mainscreen.html
+    Line Number: Line 20
+    Change: Added a navigation link to the About page in the main screen header.
 
 Part E: Add sample inventory
 
