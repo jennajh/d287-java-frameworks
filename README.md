@@ -20,6 +20,9 @@ Part C: Customize the HTML user interface
 
     Line Number: Line 21
     Change: Changed <h2>Parts</h2> to <h2>Condo Components</h2>
+
+    Line Number: Line 53
+    Change: Changed <h2>Products</h2> to <h2>Cat Condos</h2>
     
 
 Part D: Add an “About” page
