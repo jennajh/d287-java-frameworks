@@ -41,13 +41,20 @@ Part D: Add an “About” page
 
 Part E: Add sample inventory
 
-    Prompt: Add a sample inventory appropriate for your chosen store to the application (five parts and five products).
+    Prompt: Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 
-    File Name: [Insert Java File Name]
-
-    Line Number: [Line #s]
-
-    Change: [Description of logic used to check for empty lists and add five cat condo parts/products]
+    File Name: BootstrapData.java
+    Line Number: Lines 3 - 15
+    Change: Integrated InhousePart, HashSet, and Set imports to support complete domain logic and rubric requirements.
+    Line Number: Lines 41
+    Change: Added logic to check if the parts list is empty before adding sample parts to prevent duplicate entries on application restart.
+    Line Number: Lines 45 - 107
+    Change: Added five cat condo parts to the inventory, ensuring that they are only added if the parts list is initially empty.
+    Line Number: Lines 110 - 158
+    Change: Expanded Product template block for 5 products and utilized a HashSet to associate components per the many-to-many relationship.
+    Line Number: 169 - 178
+    Change: Preserved the template's final iteration loop and console status prints in their original sequence.
+   
 
 Part F: Add a “Buy Now” button
 
