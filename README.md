@@ -12,9 +12,15 @@ Part C: Customize the HTML user interface
 
     File Name: mainscreen.html
 
-    Line Number: [Line #]
+    Line Number: Line 14
+    Change: Changed <title>My Bicycle Shop</title> to <title>Tofu's Cat Condo Boutique</title>
 
-    Change: [Description of changes to headers and table labels for Cat Condo theme]
+    Line Number: Line 19
+    Change: Changed <h1>Shop</h1> to <h1>Tofu's Cat Condo Boutique</h1>
+
+    Line Number: Line 21
+    Change: Changed <h2>Parts</h2> to <h2>Condo Components</h2>
+    
 
 Part D: Add an “About” page
 
