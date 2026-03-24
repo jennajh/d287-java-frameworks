@@ -60,11 +60,19 @@ Part F: Add a “Buy Now” button
 
     Prompt: Add a “Buy Now” button to your product list that decrements product inventory by one and displays a success/failure message.
 
-    File Name: mainscreen.html, ProductController.java (or similar)
+    File Name: mainscreen.html
+    Change: Added the "Buy Now" button to the product table.
+    Line Number: 87
 
-    Line Number: [Line #s]
+    FileName: AddProductController.java 
+    Change: Added the `@GetMapping("/buyProduct")` mapping to handle the purchase logic, decrement inventory, and save to the database. 
+    Line Number: 177-204
 
-    Change: [Description of the button addition and the backend method to decrement inventory]
+    File Name: success.html 
+    Change: Created a new template to display the successful purchase message. (New File)
+
+    File Name: failure.html
+    Change: Created a new template to display the out-of-stock error message. (New File)
 
 Part G: Modify parts to track maximum and minimum inventory
 
