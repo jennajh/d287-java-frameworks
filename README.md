@@ -78,11 +78,25 @@ Part G: Modify parts to track maximum and minimum inventory
 
     Prompt: Add additional fields for max/min inventory, modify sample inventory, update forms, rename storage file, and enforce inventory limits.
 
-    File Name: Part.java, InhousePart.java, OutsourcedPart.java, application.properties
+    Description: Added minimum and maximum inventory fields to the parts system. Implemented custom backend validation to ensure that a part's inventory level never falls below the minimum or exceeds the maximum. Updated both the Inhouse and Outsourced HTML forms to capture these new values and display appropriate error messages to the user if the validation fails.
 
-    Line Number: [Line #s]
+    File Name: Part.java
+    Change: Added `minInv` and `maxInv` integer variables
+    Line Numbers: 34-38    
+    Change: updated the constructors, generated getters and setters
+    Line Numbers:  93-105  
+    Change: added the custom `@ValidPartInventory` annotation to the class level.
+    Line Numbers: 23    
+    
+    File Name: InhousePartForm.html, OutsourcedPartForm.html  
+    Change: Added new input text fields for Part Min Inventory and Part Max Inventory.
+    Line Numbers: 24-28
+    Change: Added a `th:if` block at the bottom to display global validation errors.
+    Line Numbers: 32-37
 
-    Change: [Description of field additions, form updates, and storage file renaming]
+    ValidPartInventory.java: (New File) Created a custom constraint annotation interface to trigger the inventory validation.
+
+    InventoryPartsValidator.java: (New File) Created the validation logic to check if `inv > maxInv` or `inv < minInv` and build custom error messages for the user.
 
 Part H: Add validation for maximum and minimum fields
 
