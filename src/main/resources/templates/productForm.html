@@ -3,69 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Product Form</title>
+    <title>Product Detail</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fdfaf5; /* Warm Cream */
+            font-family: 'Quicksand', sans-serif;
+            color: #4a4238;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .form-container {
+            max-width: 850px; /* Wider for the dual-table layout */
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(107, 112, 92, 0.05);
+            border: 1px solid #e9e4db;
+        }
+
+        h1, h2 {
+            color: #6b705c; /* Muted Sage */
+            font-weight: 600;
+            text-align: center;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 30px; }
+        h2 { font-size: 1.4rem; margin-top: 40px; margin-bottom: 20px; }
+
+        /* Input Styling */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #e9e4db;
+            outline: none;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #a5a58d;
+        }
+
+        /* Table Styling */
+        .table {
+            background-color: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #f1ede4;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .thead-dark th {
+            background-color: #a5a58d !important;
+            color: white !important;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f1ede4;
+            vertical-align: middle;
+        }
+
+        /* Error Box */
+        .error-summary {
+            background-color: #fff5f2;
+            border: 1px solid #cb997e;
+            color: #4a4238;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        input[type="submit"], .btn-action {
+            display: inline-block;
+            background-color: #a5a58d !important;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn-remove {
+            background-color: #b7b7a4 !important; /* Stone Gray */
+        }
+
+        input[type="submit"]:hover, .btn-action:hover {
+            filter: brightness(95%);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #b7b7a4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
 </head>
 <body>
-<h1>Product Detail</h1>
 
-<form action="#" th:action="@{/showFormAddProduct}" th:object="${product}" method="POST">
-    <p><input type="hidden" th:field="*{id}"/></p>
+<div class="form-container">
+    <h1>Product Detail</h1>
 
-    <p><input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
-    <p><input type="text" th:field="*{price}" placeholder="Price" class="form-control mb-4 col-4"/></p>
-    <p><input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
+    <form action="#" th:action="@{/showFormAddProduct}" th:object="${product}" method="POST">
+        <input type="hidden" th:field="*{id}"/>
 
-    <div th:if="${#fields.hasAnyErrors()}">
-        <ul>
-            <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
-        </ul>
-    </div>
+        <label style="font-weight: 600; color: #a5a58d;">Condo Name</label>
+        <input type="text" th:field="*{name}" placeholder="Name"/>
 
-    <p><input type="submit" value="Submit" /></p>
-</form>
+        <label style="font-weight: 600; color: #a5a58d;">Price</label>
+        <input type="text" th:field="*{price}" placeholder="Price"/>
 
-<h2>Available Parts</h2>
-<table class="table table-bordered table-striped">
-    <thead class="thead-dark">
-    <tr>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Inventory</th>
-        <th>Action</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="tempPart : ${availparts}">
-        <td th:text="${tempPart.name}">1</td>
-        <td th:text="${tempPart.price}">1</td>
-        <td th:text="${tempPart.inv}">1</td>
-        <td><a th:href="@{/associatepart(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Add</a></td>
-    </tr>
-    </tbody>
-</table>
+        <label style="font-weight: 600; color: #a5a58d;">Inventory</label>
+        <input type="text" th:field="*{inv}" placeholder="Inventory"/>
 
-<h2>Associated Parts</h2>
-<table class="table table-bordered table-striped">
-    <thead class="thead-dark">
-    <tr>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Inventory</th>
-        <th>Action</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="tempPart : ${assparts}">
-        <td th:text="${tempPart.name}">1</td>
-        <td th:text="${tempPart.price}">1</td>
-        <td th:text="${tempPart.inv}">1</td>
-        <td><a th:href="@{/removepart(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Remove</a></td>
-    </tr>
-    </tbody>
-</table>
+        <div class="error-summary" th:if="${#fields.hasAnyErrors()}">
+            <ul style="margin: 0;">
+                <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
-<br>
-<a href="http://localhost:8080/">Back to Main Screen</a>
+        <input type="submit" value="Save Condo to Boutique" />
+    </form>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px solid #e9e4db;">
+
+    <h2>Available Parts</h2>
+    <table class="table">
+        <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Inventory</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tempPart : ${availparts}">
+            <td th:text="${tempPart.name}">Name</td>
+            <td th:text="${tempPart.price}">Price</td>
+            <td th:text="${tempPart.inv}">Inv</td>
+            <td><a th:href="@{/associatepart(partID=${tempPart.id})}" class="btn-action">Add</a></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Associated Parts</h2>
+    <table class="table">
+        <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Inventory</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tempPart : ${assparts}">
+            <td th:text="${tempPart.name}">Name</td>
+            <td th:text="${tempPart.price}">Price</td>
+            <td th:text="${tempPart.inv}">Inv</td>
+            <td><a th:href="@{/removepart(partID=${tempPart.id})}" class="btn-action btn-remove">Remove</a></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}" class="back-link">← Back to Boutique</a>
+</div>
 
 </body>
 </html>

@@ -1,45 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
-<html xmlns:th="https://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Part Form</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Outsourced Part Detail</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fdfaf5; /* Warm Cream */
+            font-family: 'Quicksand', sans-serif;
+            color: #4a4238;
+            padding: 60px 20px;
+            margin: 0;
+        }
+
+        .form-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(107, 112, 92, 0.05);
+            border: 1px solid #e9e4db;
+        }
+
+        h1 {
+            color: #6b705c; /* Muted Sage Green */
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        /* Labels and Input Layout */
+        p {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #a5a58d;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid #e9e4db;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+        }
+
+        input[type="text"]:focus {
+            border-color: #a5a58d;
+            box-shadow: 0 0 5px rgba(165, 165, 141, 0.2);
+        }
+
+        /* Validation Error Styling */
+        .error-msg {
+            color: #cb997e; /* Terracotta */
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .error-summary {
+            background-color: #fff5f2;
+            border: 1px solid #cb997e;
+            color: #4a4238;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        /* Button Styling */
+        input[type="submit"] {
+            width: 100%;
+            background-color: #a5a58d !important; /* Sage Green */
+            color: white !important;
+            border-radius: 12px !important;
+            padding: 12px !important;
+            font-weight: 600 !important;
+            border: none !important;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            filter: brightness(95%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #b7b7a4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #a5a58d;
+        }
+    </style>
 </head>
 <body>
-<h1>Outsourced Part Detail</h1>
 
-<form action="#" th:action="@{/showFormAddOutPart}" th:object="${outsourcedpart}" method="POST"}>
+<div class="form-container">
+    <h1>Outsourced Part Detail</h1>
 
-<!-- Add hidden form field to handle update -->
-    <p><input type="hidden" th:field="*{id}"/></p>
+    <form action="#" th:action="@{/showFormAddOutPart}" th:object="${outsourcedpart}" method="POST">
 
-<p>Name of Part: <input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
+        <input type="hidden" th:field="*{id}"/>
 
-<p>Part Price: <input type="text" th:field="*{price}" placeholder= "Price" class="form-control mb-4 col-4"/></p>
-    <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</p>
+        <p>
+            <label>Name of Part</label>
+            <input type="text" th:field="*{name}" placeholder="Name"/>
+        </p>
 
-<p>Part Inventory: <input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
-    <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+        <p>
+            <label>Part Price</label>
+            <input type="text" th:field="*{price}" placeholder="Price"/>
+            <span class="error-msg" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</span>
+        </p>
 
-    <p>Part Min Inventory<input type="text" th:field="*{minInv}" placeholder="Min Inventory" class="form-control mb-4 col-4"/></p>
-    <p th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}">Min Inventory Error</p>
+        <p>
+            <label>Part Inventory</label>
+            <input type="text" th:field="*{inv}" placeholder="Inventory"/>
+            <span class="error-msg" th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</span>
+        </p>
 
-    <p>Part Max Inventory<input type="text" th:field="*{maxInv}" placeholder="Max Inventory" class="form-control mb-4 col-4"/></p>
-    <p th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}">Max Inventory Error</p>
+        <p>
+            <label>Part Min Inventory</label>
+            <input type="text" th:field="*{minInv}" placeholder="Min Inventory"/>
+            <span class="error-msg" th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}">Min Inventory Error</span>
+        </p>
 
-    <p>Company Name: <input type="text" th:field="*{companyName}" placeholder="Company Name" class="form-control mb-4 col-4"/></p>
+        <p>
+            <label>Part Max Inventory</label>
+            <input type="text" th:field="*{maxInv}" placeholder="Max Inventory"/>
+            <span class="error-msg" th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}">Max Inventory Error</span>
+        </p>
 
-    <div th:if="${#fields.hasAnyErrors()}">
-        <ul>
-            <li th:each="err : ${#fields.allErrors()}" th:text="${err}">
-            </li>
-        </ul>
-    </div>
+        <p>
+            <label>Company Name</label>
+            <input type="text" th:field="*{companyName}" placeholder="Company Name"/>
+        </p>
 
-<p><input type="submit" value="Submit" /></p>
-</form>
-<a href="http://localhost:8080/">Back
-    to Main Screen</a>
+        <div class="error-summary" th:if="${#fields.hasAnyErrors()}">
+            <ul>
+                <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+            </ul>
+        </div>
+
+        <p><input type="submit" value="Submit to Inventory" /></p>
+    </form>
+
+    <a th:href="@{/}" class="back-link">← Return to Boutique</a>
+</div>
+
 </body>
 </html>

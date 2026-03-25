@@ -1,12 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Purchase Error</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workshop Hiccup - Tofu's Boutique</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fdfaf5; /* Warm Cream */
+            font-family: 'Quicksand', sans-serif;
+            color: #4a4238;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .failure-card {
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(181, 131, 141, 0.1);
+            border: 1px solid #e9e4db;
+            text-align: center;
+            max-width: 450px;
+        }
+
+        .icon-hiccup {
+            width: 70px;
+            height: 70px;
+            background-color: #b5838d; /* Dusty Rose */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 25px auto;
+        }
+
+        h1 {
+            color: #b5838d; /* Dusty Rose */
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #6d6875;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .btn-home {
+            background-color: #b5838d;
+            color: white !important;
+            padding: 12px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-2px);
+            filter: brightness(95%);
+            box-shadow: 0 5px 15px rgba(181, 131, 141, 0.3);
+        }
+    </style>
 </head>
 <body>
-    <h1>Purchase Failed: Product is out of stock!</h1>
 
-    <a href="http://localhost:8080/">Link to Main Screen</a>
+<div class="failure-card">
+    <div class="icon-hiccup">?</div>
+    <h1>Workshop Hiccup</h1>
+    <p>
+        Something didn't quite go according to plan with that request.
+        Let's head back to the main desk and try again.
+    </p>
+
+    <a th:href="@{/}" class="btn-home">Return to Boutique</a>
+</div>
+
 </body>
 </html>
