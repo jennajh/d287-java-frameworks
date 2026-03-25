@@ -137,10 +137,16 @@ Part I: Add unit tests for max and min fields
     Prompt: Add at least two unit tests for the maximum and minimum fields to the PartTest class.
 
     File Name: PartTest.java
-
-    Line Number: [Line #s]
-
-    Change: [Description of the specific test cases written for min/max logic]
+    Change: Added `getMinInv()`: Verifies retrieval of minimum inventory values.
+    Line Numbers: 160-167
+    Change: Added `setMinInv()`: Verifies assignment of minimum inventory values. 
+    Line Numbers: 169-176
+    Change: Added `getMaxInv()`: Verifies retrieval of maximum inventory values.
+    Line Numbers: 178-185
+    Change: Added `setMaxInv()`: Verifies assignment of maximum inventory values.
+    Line Numbers: 187-194
+    Change: Updated file header: Reflected author name and current project details.
+    Line Numbers: 11-21
 
 Part J: Remove unused validators
 

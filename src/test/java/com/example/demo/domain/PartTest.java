@@ -9,12 +9,12 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Project: demoDarbyFrameworks2-master
+ * Project: d287-java-frameworks
  * Package: com.example.demo.domain
  * <p>
- * User: carolyn.sher
- * Date: 6/24/2022
- * Time: 3:44 PM
+ * User: Jenna Jean Hall
+ * Date: 3/24/2026
+ * Time: 11:45 PM
  * <p>
  * Created with IntelliJ IDEA
  * To change this template use File | Settings | File Templates.
@@ -155,5 +155,41 @@ class PartTest {
         partIn.setId(1l);
         partOut.setId(1l);
         assertEquals(partIn.hashCode(),partOut.hashCode());
+    }
+
+    @Test
+    void getMinInv() {
+        int minInv = 1;
+        partIn.setMinInv(minInv);
+        assertEquals(minInv, partIn.getMinInv());
+        partOut.setMinInv(minInv);
+        assertEquals(minInv, partOut.getMinInv());
+    }
+
+    @Test
+    void setMinInv() {
+        int minInv = 1;
+        partIn.setMinInv(minInv);
+        assertEquals(minInv, partIn.getMinInv());
+        partOut.setMinInv(minInv);
+        assertEquals(minInv, partOut.getMinInv());
+    }
+
+    @Test
+    void getMaxInv() {
+        int maxInv = 100;
+        partIn.setMaxInv(maxInv);
+        assertEquals(maxInv, partIn.getMaxInv());
+        partOut.setMaxInv(maxInv);
+        assertEquals(maxInv, partOut.getMaxInv());
+    }
+
+    @Test
+    void setMaxInv() {
+        int maxInv = 100;
+        partIn.setMaxInv(maxInv);
+        assertEquals(maxInv, partIn.getMaxInv());
+        partOut.setMaxInv(maxInv);
+        assertEquals(maxInv, partOut.getMaxInv());
     }
 }
