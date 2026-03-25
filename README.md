@@ -98,6 +98,11 @@ Part G: Modify parts to track maximum and minimum inventory
 
     InventoryPartsValidator.java: (New File) Created the validation logic to check if `inv > maxInv` or `inv < minInv` and build custom error messages for the user.
 
+    UI Enhancements:
+    Custom Branding: Created about.html featuring a unique description of "Tofu's Cat Condo Boutique."
+    Navigation: Implemented a styled "Return to Boutique" button using the Sage Green theme to ensure seamless navigation back to the main inventory screen.
+    Typography: Applied the 'Quicksand' Google Font to the About page for a professional, boutique-inspired aesthetic.
+
 Part H: Add validation for maximum and minimum fields
 
     Prompt: Display error messages if inventory is outside the min/max range for parts or products.
@@ -132,6 +137,11 @@ Part H: Add validation for maximum and minimum fields
     Change: Updated the database URL to generate a fresh H2 database and trigger the updated BootStrap data.
     Line Numbers: 6
 
+    UI Enhancements:
+    Action Button: Added a "Buy Now" button to the Product table, styled in Terracotta (#cb997e) to distinguish purchase actions from administrative tasks.
+    Feedback Loop: Styled the success.html and failure.html pages with a "Purchase Status" theme, providing clear visual confirmation of whether the transaction was successful or if the item was sold out.
+    User Experience: Removed the meta-refresh tags from the confirmation screens to allow users to verify their purchase before manually returning to the boutique floor.
+
 Part I: Add unit tests for max and min fields
 
     Prompt: Add at least two unit tests for the maximum and minimum fields to the PartTest class.
@@ -148,6 +158,10 @@ Part I: Add unit tests for max and min fields
     Change: Updated file header: Reflected author name and current project details.
     Line Numbers: 11-21
 
+    UI Enhancements:
+    Table Integration: Expanded the Parts table on the main screen to include dedicated columns for Minimum Inventory and Maximum Inventory.
+    Data Visualization: Styled these columns to match the cohesive "Cozy Workshop" theme, ensuring the data is easily scannable for inventory management.
+
 Part J: Remove unused validators
 
     Prompt: Remove the class files for any unused validators in order to clean your code.
@@ -159,3 +173,15 @@ Part J: Remove unused validators
     Line Numbers: 18
     Change: Removed `ValidDeletePart` import.
     Line Numbers: 3
+
+    UI Enhancements:
+    Error Highlighting: Customized the InhousePartForm and OutsourcedPartForm to display validation errors in Terracotta (#cb997e), specifically highlighting 
+    when inventory falls outside the Min/Max range.
+    Custom Error Page: Rebuilt negativeerror.html with a specialized "Inventory Alert" theme, providing a clear explanation of why a change was rejected and a direct link
+    to return and correct the records.
+
+Global Theme Implementation:
+    
+    Boutique Palette: Established a consistent color language: Sage Green (Success/Add), Stone Gray (Deletion/Archive), and Terracotta (Alerts/Purchases).
+    Card-Based Design: Wrapped all forms and confirmation messages in centered, rounded "Workshop Ledger" cards to create a professional, modern interface.
+    Visual Consistency: Applied a unified CSS framework across all 15+ HTML templates to ensure Tofu's Boutique feels like a single, cohesive application.

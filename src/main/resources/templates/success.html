@@ -1,12 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Purchase Success</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purchase Success - Tofu's Boutique</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fdfaf5; /* Warm Cream */
+            font-family: 'Quicksand', sans-serif;
+            color: #4a4238;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .success-card {
+            background-color: #ffffff;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(107, 112, 92, 0.05);
+            border: 1px solid #e9e4db;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #a5a58d; /* Sage Green */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 25px auto;
+        }
+
+        h1 {
+            color: #6b705c; /* Muted Sage */
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #6d6875;
+            margin-bottom: 35px;
+        }
+
+        .btn-home {
+            background-color: #cb997e; /* Terracotta to match the 'Buy Now' button */
+            color: white !important;
+            padding: 12px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-2px);
+            filter: brightness(95%);
+            box-shadow: 0 5px 15px rgba(203, 153, 126, 0.3);
+        }
+    </style>
 </head>
 <body>
+
+<div class="success-card">
+    <div class="icon-circle">✓</div>
     <h1>Purchase Successful!</h1>
 
-    <a href="http://localhost:8080/">Link to Main Screen</a>
+    <p>
+        Thank you for shopping with us! Your new cat condo has been reserved.
+        Tofu is personally overseeing the packaging to ensure it’s ready for your feline explorer.
+    </p>
+
+    <a th:href="@{/}" class="btn-home">Return to Boutique</a>
+</div>
+
 </body>
 </html>
