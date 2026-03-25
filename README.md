@@ -152,8 +152,10 @@ Part J: Remove unused validators
 
     Prompt: Remove the class files for any unused validators in order to clean your code.
 
-    File Name: [Insert Deleted File Names]
+    Files Deleted: DeletePartValidator.java, ValidDeletePart.java
 
-    Line Number: N/A (File Deletion)
-
-    Change: [List which unused validator files were removed from the project]
+    File Name: Part.java
+    Change: Removed `@ValidDeletePart` annotation.
+    Line Numbers: 18
+    Change: Removed `ValidDeletePart` import.
+    Line Numbers: 3
