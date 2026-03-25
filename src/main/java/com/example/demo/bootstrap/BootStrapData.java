@@ -45,7 +45,9 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart ropePack = new OutsourcedPart();
             ropePack.setCompanyName("Global Feline Supplies");
             ropePack.setName("Sisal Rope Pole 4-Pack");
-            ropePack.setInv(10);
+            ropePack.setInv(20);
+            ropePack.setMinInv(1);
+            ropePack.setMaxInv(100);
             ropePack.setPrice(60.0);
             ropePack.setId(100L);
             outsourcedPartRepository.save(ropePack);
@@ -62,6 +64,8 @@ public class BootStrapData implements CommandLineRunner {
             hardwarePack.setCompanyName("Home & Pet Hardware");
             hardwarePack.setName("Bulk Hardware Kit");
             hardwarePack.setInv(50);
+            hardwarePack.setMinInv(1);
+            hardwarePack.setMaxInv(100);
             hardwarePack.setPrice(25.0);
             hardwarePack.setId(101L);
             outsourcedPartRepository.save(hardwarePack);
@@ -76,7 +80,9 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart toy = new OutsourcedPart();
             toy.setCompanyName("Interactive Cat Toys Inc.");
             toy.setName("Hanging Feather Toy");
-            toy.setInv(100);
+            toy.setInv(10);
+            toy.setMinInv(1);
+            toy.setMaxInv(100);
             toy.setPrice(5.0);
             toy.setId(102L);
             outsourcedPartRepository.save(toy);
@@ -90,7 +96,9 @@ public class BootStrapData implements CommandLineRunner {
 
             InhousePart platform = new InhousePart();
             platform.setName("Carpeted Platform");
-            platform.setInv(30);
+            platform.setInv(60);
+            platform.setMinInv(1);
+            platform.setMaxInv(100);
             platform.setPrice(12.5);
             platform.setId(103L);
             platform.setPartId(501);
@@ -99,7 +107,9 @@ public class BootStrapData implements CommandLineRunner {
 
             InhousePart base = new InhousePart();
             base.setName("Wooden Base");
-            base.setInv(15);
+            base.setInv(80);
+            base.setMinInv(1);
+            base.setMaxInv(100);
             base.setPrice(25.0);
             base.setId(104L);
             base.setPartId(502);

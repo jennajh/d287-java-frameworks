@@ -32,10 +32,10 @@ public abstract class Part implements Serializable {
     int inv;
 
     @Min(value = 0, message = "Minimum inventory value must be positive")
-    int minInv;
+    int minInv = 1;
 
     @Min(value = 0, message = "Maximum inventory value must be positive")
-    int maxInv;
+    int maxInv = 100;
 
     @ManyToMany
     @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),

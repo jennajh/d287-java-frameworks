@@ -10,16 +10,12 @@ import org.springframework.context.ApplicationContext;
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
 
-/**
- *
- *
- *
- *
- */
 public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, Product> {
+
     @Autowired
     private ApplicationContext context;
-    public static  ApplicationContext myContext;
+    public static ApplicationContext myContext;
+
     @Override
     public void initialize(ValidEnufParts constraintAnnotation) {
         ConstraintValidator.super.initialize(constraintAnnotation);
@@ -28,17 +24,30 @@ public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, P
     @Override
     public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
         if(context==null) return true;
-        if(context!=null)myContext=context;
+        if(context!=null) myContext=context;
+
         ProductService repo = myContext.getBean(ProductServiceImpl.class);
+
         if (product.getId() != 0) {
             Product myProduct = repo.findById((int) product.getId());
             for (Part p : myProduct.getParts()) {
-                if (p.getInv()<(product.getInv()-myProduct.getInv()))return false;
+                // Math: Will building these products drop the part inventory below its minimum?
+                if (p.getInv() - (product.getInv() - myProduct.getInv()) < p.getMinInv()) {
+                    constraintValidatorContext.disableDefaultConstraintViolation();
+                    constraintValidatorContext.buildConstraintViolationWithTemplate("Error: Adding this product drops an associated part's inventory below its minimum.").addConstraintViolation();
+                    return false;
+                }
+            }
+            return true;
+        } else {
+            for (Part p : product.getParts()) {
+                if (p.getInv() - product.getInv() < p.getMinInv()) {
+                    constraintValidatorContext.disableDefaultConstraintViolation();
+                    constraintValidatorContext.buildConstraintViolationWithTemplate("Error: Adding this product drops an associated part's inventory below its minimum.").addConstraintViolation();
+                    return false;
+                }
             }
             return true;
         }
-        else{
-                return true;
-            }
     }
 }

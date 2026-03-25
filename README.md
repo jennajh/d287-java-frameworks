@@ -102,11 +102,35 @@ Part H: Add validation for maximum and minimum fields
 
     Prompt: Display error messages if inventory is outside the min/max range for parts or products.
 
-    File Name: [Insert Validator or Controller File]
+    File Name: EnufPartsValidator.java
+    Change: Rewrote the `isValid` method to handle minimum inventory logic.
+    Line Numbers: 25-55
+    Change: Updated the math to check associated parts' inventory against `getMinInv()` instead of `0`.
+    Line Numbers: 35-50
+    Change: Implemented `ConstraintValidatorContext` to build and display a custom string error message to the user.
+    Line Numbers: 36-37, 45-46    
 
-    Line Number: [Line #s]
+    File Name: productForm.html
+    Change: Added a `th:if` block at the bottom of the form to catch and display the global validation error messages.
+    Line Numbers: 18-22   
+    Change: Added a `<a href="http://localhost:8080/">` hyperlink at the bottom of the page to allow users to return to the main screen.
+    Line Numbers: 68   
+    Change: Cleaned up structural HTML formatting (merged duplicate `<html>` tags, fixed table nested tags).
+    Line Numbers: 2, 27-63 
 
-    Change: [Description of validation logic and the error messages displayed to the user]
+    File Name: Part.java
+    Change: Initialized `minInv` with a default value of `1`.
+    Line Numbers: 35
+    Change: Initialized `maxInv` with a default value of `100`.
+    Line Numbers: 38
+
+    File Name: BootStrapData.java
+    Change: Updated all 5 sample parts to include `setMinInv(1)` and `setMaxInv(100)` so the starting database matches the new limits.
+    Line Numbers: 49-50, 67-68, 84-85, 100-101, 111-112
+
+    File Name: application.properties
+    Change: Updated the database URL to generate a fresh H2 database and trigger the updated BootStrap data.
+    Line Numbers: 6
 
 Part I: Add unit tests for max and min fields
 
